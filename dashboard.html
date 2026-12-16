@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local AI Telemetry</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #090d16; color: #e2e8f0; padding: 24px; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; }
+    .badge { background: #0f2922; color: #34d399; border: 1px solid #065f46; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 16px; }
+    .label { color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .val { font-size: 1.75rem; font-weight: 700; margin-top: 6px; }
+    .green { color: #34d399; }
+    .cyan { color: #38bdf8; }
+    .panel { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 16px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #1f2937; }
+    th { color: #94a3b8; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Local AI Token & Savings Tracker</h1>
+      <span class="badge">LIVE · PORT 1236</span>
+    </header>
+    <div class="grid">
+      <div class="card"><div class="label">Total Requests</div><div class="val" id="reqs">0</div></div>
+      <div class="card"><div class="label">Total Tokens (In / Out)</div><div class="val cyan" id="toks">0</div></div>
+      <div class="card"><div class="label">Money Saved vs GPT-4</div><div class="val green" id="saved">$0.0000</div></div>
+      <div class="card"><div class="label">Actual Local Cost</div><div class="val">$0.00</div></div>
+    </div>
+    <div class="panel">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Timestamp</th><th>Model</th><th>In Tokens</th><th>Out Tokens</th><th>Source</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    async function refresh() {
+      try {
+        const res = await fetch('/api/summary');
+        const data = await res.json();
+        document.getElementById('reqs').textContent = data.total_requests.toLocaleString();
+        document.getElementById('toks').textContent =
+          `${data.total_input_tokens.toLocaleString()} / ${data.total_output_tokens.toLocaleString()}`;
+        document.getElementById('saved').textContent = `$${data.total_saved_usd.toFixed(4)}`;
+        document.getElementById('rows').innerHTML = data.recent.map(r => `
+          <tr>
+            <td>${r.id}</td>
+            <td>${r.timestamp}</td>
+            <td>${r.model}</td>
+            <td>${r.input_tokens.toLocaleString()}</td>
+            <td>${r.output_tokens.toLocaleString()}</td>
+            <td>${r.source}</td>
+          </tr>`).join('');
+      } catch (e) {}
+    }
+    refresh();
+    setInterval(refresh, 3000);
+  </script>
+</body>
+</html>

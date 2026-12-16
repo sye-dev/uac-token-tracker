@@ -1,0 +1,14 @@
+{
+    "gpt-4": {
+        "input_per_million": 10.0,
+        "output_per_million": 30.0
+    },
+    "claude-3-opus": {
+        "input_per_million": 15.0,
+        "output_per_million": 75.0
+    },
+    "local-model": {
+        "input_per_million": 0.0,
+        "output_per_million": 0.0
+    }
+}

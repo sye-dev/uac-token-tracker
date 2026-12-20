@@ -1,5 +1,5 @@
 # MASTER BLUEPRINT: Unified AI Command Center & I.T. Wealth Sprint
-**Builder:** John Patrick Salvador (BSIT-2D) | **Hardware:** Ryzen 5 5600G + RX 9060 XT 16GB + 32GB RAM
+**Builder:** Sye | **Hardware:** Ryzen 5 5600G + RX 9060 XT 16GB + 32GB RAM
 **Sprint Window:** December 17, 2026 – January 4, 2027 (First Monday of 2027) | **Daily Grind:** 10–12 Hours/Day
 
 ---
